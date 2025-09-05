@@ -1,0 +1,113 @@
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: #f7f7f7;
+}
+
+h2 {
+    color: #333;
+    margin-top: 30px;
+    text-align: center;
+}
+
+form {
+    background: #fff;
+    padding: 18px 24px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #0001;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+    margin: 30px auto 20px auto;
+    max-width: 800px;
+}
+
+input[type="text"], input[type="number"] {
+    padding: 6px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 1em;
+    width: 110px;
+    background: #fafafa;
+    transition: border 0.2s;
+}
+input[type="text"]:focus, input[type="number"]:focus {
+    border: 1.5px solid #0078d7;
+    outline: none;
+}
+
+button {
+    background: #0078d7;
+    color: #fff;
+    border: none;
+    border-radius: 4px;
+    padding: 5px 10px; /* menor */
+    font-size: 0.95em; /* menor */
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-right: 5px;
+}
+button:hover {
+    background: #005fa3;
+}
+button:last-child {
+    margin-right: 0;
+}
+
+#resultado {
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+table {
+    width: 100%;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px #0001;
+    overflow: hidden;
+}
+
+th {
+    background: #0078d7;
+    color: #fff;
+    font-weight: 600;
+    padding: 10px 0;
+}
+
+td {
+    text-align: center;
+    padding: 8px 0;
+}
+
+tr:nth-child(even) {
+    background: #f2f8fc;
+}
+
+tr:hover {
+    background: #e6f0fa;
+}
+
+/* Apenas o trecho do formulário e botões */
+#formContainer {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 20px;
+    max-width: 1000px;
+    margin: 30px auto 20px auto;
+}
+
+#formCadastro {
+    display: flex;
+    gap: 10px;
+}
+
+#formCadastro input {
+    width: 110px;
+}
+
+#btnExemplo {
+    margin-right: 0;
+}

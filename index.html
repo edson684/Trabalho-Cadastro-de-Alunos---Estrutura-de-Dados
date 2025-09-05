@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Alunos</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h2>Cadastro de Alunos</h2>
+    <!-- Apenas o trecho do formulário e botões -->
+    <div style="display: flex; justify-content: center; align-items: flex-start; gap: 20px; max-width: 1000px; margin: 30px auto 20px auto;">
+        <form id="formCadastro" onsubmit="adicionarAluno(event)">
+            <input type="text" id="nome" placeholder="Nome" required>
+            <input type="text" id="ra" placeholder="RA" required>
+            <input type="number" id="idade" placeholder="Idade" required min="0">
+            <input type="text" id="sexo" placeholder="Sexo" maxlength="1" required>
+            <input type="number" id="media" placeholder="Média" step="0.1" min="0" max="10" required>
+            <button type="submit">Cadastrar</button>
+        </form>
+        <div style="display: flex; flex-direction: column; gap: 8px;">
+            <button id="btnExemplo" onclick="usarVetorExemplo()">Usar Vetor de Exemplo</button>
+            <button onclick="limparAlunos()">Limpar Alunos</button>
+        </div>
+    </div>
+    <div style="display: flex; justify-content: center; gap: 10px; margin-bottom: 18px;">
+        <button onclick="mostrarTodos()">Mostrar Todos</button>
+        <button onclick="mostrarAprovados()">Mostrar Aprovados (Nome Crescente)</button>
+        <button onclick="ordenarNome()">Ordenar por Nome (Crescente)</button>
+        <button onclick="ordenarRA()">Ordenar por RA (Decrescente)</button>
+    </div>
+    <div id="resultado"></div>
+
+    <script src="script.js"></script>
+    <script>
+        let exemploUsado = false;
+        const vetorExemplo = [
+            { nome: "Yasmim",  ra: "12345", idade: 20, sexo: "F", media: 8.5, resultado: "Aprovado" },
+            { nome: "Gabriel", ra: "54321", idade: 22, sexo: "M", media: 4.0, resultado: "Reprovado" },
+            { nome: "Lucas",   ra: "11111", idade: 19, sexo: "M", media: 7.2, resultado: "Aprovado" },
+            { nome: "Ana",     ra: "22222", idade: 21, sexo: "F", media: 5.5, resultado: "Reprovado" },
+            { nome: "Bruna",   ra: "33333", idade: 20, sexo: "F", media: 9.0, resultado: "Aprovado" },
+            { nome: "Carlos",  ra: "44444", idade: 23, sexo: "M", media: 6.0, resultado: "Aprovado" },
+            { nome: "Eduardo", ra: "55555", idade: 18, sexo: "M", media: 3.8, resultado: "Reprovado" },
+            { nome: "Fernanda",ra: "66666", idade: 22, sexo: "F", media: 8.0, resultado: "Aprovado" },
+            { nome: "Isabela", ra: "77777", idade: 20, sexo: "F", media: 7.5, resultado: "Aprovado" },
+            { nome: "João",    ra: "88888", idade: 21, sexo: "M", media: 5.0, resultado: "Reprovado" }
+        ];
+
+        function mostrarTodos() {
+            exibirTabela(alunos);
+        }
+
+        function mostrarAprovados() {
+            const aprovados = OrdemCrescenteNomeAprovados(alunos);
+            exibirTabela(aprovados);
+        }
+
+        function ordenarNome() {
+            OrdemCrescenteNome(alunos);
+            exibirTabela(alunos);
+        }
+
+        function ordenarRA() {
+            OrdemDecrescenteRA(alunos);
+            exibirTabela(alunos);
+        }
+
+        function exibirTabela(lista) {
+            if (!lista.length) {
+                document.getElementById('resultado').innerHTML = "<p>Nenhum aluno encontrado.</p>";
+                return;
+            }
+            let html = "<table><tr><th>Nome</th><th>RA</th><th>Idade</th><th>Sexo</th><th>Média</th><th>Resultado</th></tr>";
+            lista.forEach(aluno => {
+                html += `<tr>
+                    <td>${aluno.nome}</td>
+                    <td>${aluno.ra}</td>
+                    <td>${aluno.idade}</td>
+                    <td>${aluno.sexo}</td>
+                    <td>${aluno.media}</td>
+                    <td>${aluno.resultado}</td>
+                </tr>`;
+            });
+            html += "</table>";
+            document.getElementById('resultado').innerHTML = html;
+        }
+
+        function adicionarAluno(event) {
+            event.preventDefault();
+            const nome = document.getElementById('nome').value.trim();
+            const ra = document.getElementById('ra').value.trim();
+            const idadeStr = document.getElementById('idade').value.trim();
+            const sexo = document.getElementById('sexo').value.trim().toUpperCase();
+            const mediaStr = document.getElementById('media').value.trim();
+
+            // Validação do nome (apenas letras e espaços)
+            if (!/^[A-Za-zÀ-ÿ\s]+$/.test(nome)) {
+                alert("Nome deve conter apenas letras.");
+                return;
+            }
+
+            // Validação do RA (apenas números e pelo menos 5 dígitos)
+            if (!/^\d+$/.test(ra) || ra.length < 5) {
+                alert("RA deve conter apenas números e ter no mínimo 5 dígitos.");
+                return;
+            }
+
+            // Validação da idade (apenas números e maior que zero)
+            const idade = parseInt(idadeStr);
+            if (isNaN(idade) || idade <= 0) {
+                alert("Idade deve ser um número maior que zero.");
+                return;
+            }
+
+            // Validação do sexo (apenas M ou F)
+            if (!/^[MF]$/.test(sexo)) {
+                alert("Sexo deve ser 'M' ou 'F'.");
+                return;
+            }
+
+            // Validação da média (número entre 0 e 10)
+            const media = parseFloat(mediaStr);
+            if (isNaN(media) || media < 0 || media > 10) {
+                alert("Média deve ser um número entre 0 e 10.");
+                return;
+            }
+
+            cadastrarAluno(nome, ra, idade, sexo, media);
+
+            document.getElementById('formCadastro').reset();
+            mostrarTodos();
+        }
+
+        function limparAlunos() {
+            alunos.length = 0;
+            exemploUsado = false;
+            document.getElementById('btnExemplo').disabled = false;
+            mostrarTodos();
+        }
+
+        function usarVetorExemplo() {
+            if (exemploUsado) {
+                alert("O vetor de exemplo já está sendo utilizado.");
+                return;
+            }
+            alunos.length = 0;
+            vetorExemplo.forEach(a => alunos.push({...a}));
+            exemploUsado = true;
+            document.getElementById('btnExemplo').disabled = true;
+            mostrarTodos();
+        }
+
+        // Exibe todos ao carregar a página
+        mostrarTodos();
+    </script>
+</body>
+</html>
